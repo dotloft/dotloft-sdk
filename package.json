@@ -1,0 +1,43 @@
+{
+  "name": "@dotloft/sdk",
+  "version": "0.1.0",
+  "description": "Dotloft の従量課金を TypeScript から呼び出す SDK",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build.json --emitDeclarationOnly --outDir dist/commonjs && echo '{\"type\":\"commonjs\"}' > dist/commonjs/package.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && node --import tsx --test client.test.ts",
+    "prepack": "npm run build"
+  },
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "exports": {
+    ".": {
+      "require": {
+        "types": "./dist/commonjs/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://dotloft.dev/docs/sdk",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}
